@@ -7,7 +7,9 @@ Official repository: https://github.com/MD-Mushfiqur123/discoveries-lab
 
 A variable-length binary code with **482 codewords** (max word length 12, mixed lengths 0–12)
 with minimum insertion-deletion (Levenshtein) distance **≥ 3** between every pair.
-Best previously known to us: **480**. Published academic lower bound: **360** (Baker–Flack–Houghten 2008).
+This is a **new best-known lower bound** (not a proof of optimality — the upper bound is open):
+it improves the **published** academic lower bound of **360** (Baker–Flack–Houghten 2008) and our
+own prior unpublished results of **481** and **480**.
 
 ## Contents
 
@@ -16,7 +18,7 @@ Best previously known to us: **480**. Published academic lower bound: **360** (B
 | `CLAIM.md` | Formal claim: hashes, priority timestamp, honesty notes |
 | `witness/D2-12-3-482.json` | **The record witness** — 482 binary codewords |
 | `witness/D2-12-3-481.json` | Our previous record (481) |
-| `witness/previous-published-480.json` | The published 480 code (reference only) |
+| `witness/previous-published-480.json` | Our earlier 480-codeword code (unpublished; reference only) |
 | `verifiers/verify_LCS_DP.py` | Independent verifier #1 — LCS dynamic program, all 115,921 pairs |
 | `verifiers/verify_subseq_enum.py` | Independent verifier #2 — DP-free subsequence enumeration |
 | `src/rle_mis.py` | The search algorithm that found 481 → 482 (run-length-structured MIS) |

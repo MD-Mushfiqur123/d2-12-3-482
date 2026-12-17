@@ -5,11 +5,15 @@
 ## The claim
 
 A binary code of **482 codewords** over words of length ≤ 12, with minimum insertion-deletion
-(Levenshtein) distance **≥ 3** between every pair. This exceeds the best published value we are
-aware of for this problem, **480**, by 2 codewords.
+(Levenshtein) distance **≥ 3** between every pair. To our knowledge this is a **new best-known
+lower bound** for this problem: it improves the **published** academic lower bound of **360**
+(Baker–Flack–Houghten 2008) and our own prior unpublished results of **481** and **480**. This is a
+best-known claim, not a proof of optimality — the upper bound for this problem is open.
 
 We use the notation D2(12,3) for: binary alphabet, max word length 12, min ins/del distance 3,
 maximize the number of codewords. The code is variable-length (words of mixed length from 0 to 12).
+Honesty note: the 482-codeword witness is a new code found by the same algorithm, not a superset
+of our earlier 481-codeword witness.
 
 ## Priority timestamp
 
