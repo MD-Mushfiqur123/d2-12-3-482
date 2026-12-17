@@ -2,6 +2,7 @@
 
 **Md Mushfiqur Rahim** — ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X) · Govt. Azizul Haque College, Bogura, Bangladesh
 First disclosed: 2026-12-16 12:52:12 UTC ([commit `84b7537`](https://github.com/MD-Mushfiqur123/discoveries-lab/commit/84b7537), `discoveries-lab`)
+**DOI (this record):** [10.5281/zenodo.25318997](https://doi.org/10.5281/zenodo.25318997)
 
 ## Result
 

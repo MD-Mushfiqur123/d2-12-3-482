@@ -2,6 +2,8 @@
 
 **Claimed by:** Md Mushfiqur Rahim (GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123), ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)), age 16, HSC batch 2028, Bogura, Bangladesh
 
+**DOI (Zenodo record):** [10.5281/zenodo.25318997](https://doi.org/10.5281/zenodo.25318997)
+
 ## The claim
 
 A binary code of **482 codewords** over words of length ≤ 12, with minimum insertion-deletion

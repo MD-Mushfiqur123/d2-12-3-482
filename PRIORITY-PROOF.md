@@ -8,6 +8,8 @@ This document is the single index of all priority evidence for the discovery cla
 **482-codeword binary insertion-deletion code** (max length 12, min Levenshtein distance ≥ 3),
 to our knowledge the **best-known result for this problem**.
 
+**DOI (Zenodo record):** [10.5281/zenodo.25318997](https://doi.org/10.5281/zenodo.25318997)
+
 ## 1. Priority timestamp (earliest public disclosure)
 
 - **Commit:** [`84b7537`](https://github.com/MD-Mushfiqur123/discoveries-lab/commit/84b7537)

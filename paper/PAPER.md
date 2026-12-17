@@ -5,6 +5,8 @@ Govt. Azizul Haque College, Bogura, Bangladesh
 GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123)
 First public disclosure: 2026-12-16 12:52:12 UTC (commit `84b7537`, `discoveries-lab`)
 
+**DOI:** [10.5281/zenodo.25318997](https://doi.org/10.5281/zenodo.25318997)
+
 ---
 
 ## Abstract
