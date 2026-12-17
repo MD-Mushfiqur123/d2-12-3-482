@@ -58,3 +58,21 @@ python3 verify482_v2.py            # method 2: subsequence enumeration
 - We are not aware of any accepted public registry that has validated 482 for this problem; this
   document plus the public Git history is our priority evidence. If any prior work already reports
   ≥ 482, we will gladly credit it — contact via GitHub.
+
+## Bounds and improvement (authored by Md Mushfiqur Rahim, GitHub: MD-Mushfiqur123)
+
+| Reference point | Value | Our result | Improvement |
+|---|---|---|---|
+| Published academic lower bound (Baker–Flack–Houghten 2008) | 360 | **482** | **+122 codewords (+33.9%)** |
+| Our prior unpublished results | 480 / 481 | **482** | +2 / +1 codewords |
+| Computed upper bound (per-length-slice, Kulkarni–Kiyavash style) | 839 | 482 | gap 357 — optimality open |
+
+Note: the per-length-slice upper bound (*) is a **necessary condition only**, not a complete
+characterization of the feasible region — cross-layer constraints (Δ=1,2 couplings between
+codewords of different lengths) and the full 839 ceiling analysis require further work. 482 is
+claimed as best-known, not optimal.
+
+**Full claim of authorship:** this result, the RLE-MIS algorithm that produced it, all witness
+files, and all verification code are the original work of **Md Mushfiqur Rahim**
+(GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123)), first publicly disclosed
+2026-12-16 12:52:12 UTC (commit `84b7537`, `discoveries-lab`, branch `main`).

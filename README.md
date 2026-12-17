@@ -50,7 +50,11 @@ Witness publicly disclosed **2026-12-16 12:52:12 UTC** (commit `84b7537`, branch
 ## Scope and honesty
 
 - We claim **"largest known"**, not proven optimality. A computed upper bound is 839
-  (per-length-slice reasoning after Kulkarni–Kiyavash).
+  (per-length-slice reasoning after Kulkarni–Kiyavash); it is a necessary condition only —
+  cross-layer (Δ=1,2) constraints and the full ceiling analysis need more work.
+- **Improvement:** published bound 360 → **482** (+122, +33.9%); our prior unpublished 481 → +1.
+- **Author:** Md Mushfiqur Rahim (GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123)) —
+  full claim of authorship of the result, algorithm, witnesses and verifiers.
 - Exhaustive stability: all 7,709 single-word insertions, all 115,921 two-removals (exact
   refills), all 848,046 three-word insertions on the cheapest pool, and 35,208,615 four-word
   repairs (exact Rust kernel) — none reaches 483. Details in CLAIM.md.
