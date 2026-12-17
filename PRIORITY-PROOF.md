@@ -1,6 +1,7 @@
 # PRIORITY-PROOF: D2(12,3) = 482 — Legal Claim Chain
 
-**Claimant:** Md Mushfiqur Rahim (GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123)),
+**Claimant:** Md Mushfiqur Rahim (GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123),
+ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)),
 Govt. Azizul Haque College, Bogura, Bangladesh.
 
 This document is the single index of all priority evidence for the discovery claim of a

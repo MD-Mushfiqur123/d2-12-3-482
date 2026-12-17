@@ -1,6 +1,6 @@
 # CLAIM: D2(12,3) — 482 codewords (variable-length binary insertion-deletion code)
 
-**Claimed by:** Md Mushfiqur Rahim (GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123)), age 16, HSC batch 2028, Bogura, Bangladesh
+**Claimed by:** Md Mushfiqur Rahim (GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123), ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)), age 16, HSC batch 2028, Bogura, Bangladesh
 
 ## The claim
 

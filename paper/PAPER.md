@@ -1,6 +1,6 @@
 # A 482-Codeword Variable-Length Binary Insertion-Deletion Code: Construction, Verification, and Bounds for D2(12, 3)
 
-**Md Mushfiqur Rahim**
+**Md Mushfiqur Rahim** — ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)
 Govt. Azizul Haque College, Bogura, Bangladesh
 GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123)
 First public disclosure: 2026-12-16 12:52:12 UTC (commit `84b7537`, `discoveries-lab`)
