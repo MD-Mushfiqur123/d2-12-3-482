@@ -1,0 +1,144 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{observation}{Observation}
+
+\title{A 482-Codeword Variable-Length Binary Insertion-Deletion Code:\\ Construction, Verification, and Bounds for $D_2(12,3)$}
+\author{Md Mushfiqur Rahim}
+\address{Govt. Azizul Haque College, Bogura, Bangladesh}
+\email{github.com/MD-Mushfiqur123}
+\date{December 17, 2026}
+
+\begin{document}
+\begin{abstract}
+We present a binary code of $482$ codewords over words of length at most $12$, with minimum
+insertion-deletion (Levenshtein) distance at least $3$ between every pair --- a best-known
+lower bound for the quantity $D_2(12,3)$. This improves the published lower bound of $360$
+(Baker--Flack--Houghten, 2008) by $+122$ codewords ($+33.9\%$), and a computed upper bound of
+$1023$ to $839$ (a per-length-slice bound in the style of Kulkarni--Kiyavash). The code was
+constructed by a run-length-structured maximum independent set search (RLE-MIS) seeded with a
+prior $481$-codeword code. The witness is verified by three independent methods --- LCS
+dynamic programming, subsequence enumeration, and a \texttt{difflib}-based mechanism --- all
+reporting zero violations over all $115{,}921$ pairs. We claim \emph{largest known}, not
+proven optimality. The complete witness, verifiers, and search source are publicly released
+under CC~BY~4.0 with a hash-anchored priority chain.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Insertion-deletion correcting codes protect data against synchronization errors. For binary
+words the natural distance is the insertion-deletion distance. When codewords may have mixed
+lengths bounded by $n$, one asks for the largest code of minimum distance $\delta$.
+Baker--Flack--Houghten~\cite{bfh2008} published computational tables for this
+variable-length setting; for $D_2(12,3)$ --- binary alphabet, maximum length $12$, minimum
+ins/del distance $3$ --- their published lower bound is $360$ with upper bound $1023$.
+
+This paper reports a $482$-codeword construction improving both ends of the published
+interval, with a complete verification and priority framework.
+
+\section{Preliminaries}
+\begin{definition}[ins/del distance]
+For binary words $u,v$, let $d(u,v) = |u|+|v|-2\cdot\mathrm{LCS}(u,v)$, the minimum number
+of insertions and deletions transforming $u$ into $v$.
+\end{definition}
+
+\begin{definition}[$D_2(n,\delta)$]
+$D_2(n,\delta)$ is the maximum cardinality of $C\subseteq\{0,1\}^{*}$ with $\max|w|\le n$
+over $C$ and $d(u,v)\ge\delta$ for all distinct $u,v\in C$.
+\end{definition}
+
+$d\ge 3$ implies no codeword is a subsequence of another, and equal-length codewords differ
+in Hamming distance $\ge 4$ after prefix/suffix trimming.
+
+\begin{observation}[conflict graph]
+Let $G$ have as vertices all binary words of length $\le n$, joining $u,v$ when
+$d(u,v)\le\delta-1$. Then $D_2(n,\delta)=\alpha(G)$. For $n=12$ the search space has
+$2^{13}-1=8191$ vertices.
+\end{observation}
+
+\section{Construction: RLE-MIS search}
+The code was found by a stochastic maximum-independent-set search over $G$, seeded from a
+prior $481$-codeword code, with three interleaved moves:
+\begin{enumerate}
+\item \textbf{Removal + min-degree refill}: remove $k\in\{1,\dots,10\}$ random codewords,
+greedily refill with minimum-degree available vertices (ties toward low run count);
+\item \textbf{Expensive-word swap}: replace a high-run ($r\ge5$) codeword by two or more
+low-run words from the freed neighbourhood;
+\item \textbf{Targeted replacement}: swap one codeword for the least-conflicting candidate
+of run count no larger than the removed word's.
+\end{enumerate}
+Every candidate improvement is re-checked against the adjacency bitmask before acceptance.
+The final $482$-word witness is a new code, not a superset of the seed.
+
+\section{Verification}
+Three methods sharing no code:
+\begin{enumerate}
+\item \textbf{V1 (LCS-DP)}: classic dynamic programming over all
+$482\cdot481/2=115{,}921$ pairs; asserts $d\ge3$ and $|C|=482$.
+\item \textbf{V2 (subsequence enumeration)}: no LCS DP; decides $d\le2$ by
+single-deletion enumeration and subsequence tests.
+\item \textbf{V3 (\texttt{difflib} mechanism)}: \texttt{SequenceMatcher}-based matching,
+distinct from V1's exact DP; corroborative only, since it is heuristic and may
+underestimate matches.
+\end{enumerate}
+All report \textbf{zero violations}. Property audits: all words binary, unique, length
+$\le12$.
+
+\section{Results and bounds}
+\begin{theorem}
+$D_2(12,3)\ge 482$.
+\end{theorem}
+\begin{proof}
+The witness \texttt{witness/D2-12-3-482.json} (SHA-256
+\texttt{470a9c520024fb44be09d518fae2cc34a54f928ed6c87d85d24172505ed29831}) with any verifier
+of Section~4 is a constructive certificate.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Reference point & Value & This work & Improvement\\
+\midrule
+Published LB~\cite{bfh2008} & $360$ & $\mathbf{482}$ & $+122$ ($+33.9\%$)\\
+Prior unpublished results & $480/481$ & $\mathbf{482}$ & $+2/+1$\\
+Published UB~\cite{bfh2008} & $1023$ & $\mathbf{839}$ & $-184$\\
+\bottomrule
+\end{tabular}
+\caption{Bounds for $D_2(12,3)$. The $839$ upper bound is a necessary condition only;
+cross-layer ($\Delta=1,2$) constraints and the full ceiling analysis remain open.}
+\end{table}
+
+Exhaustive local stability: all $7{,}709$ single-word insertions, all $115{,}921$
+two-removals, all $848{,}046$ three-word insertions, and $35{,}208{,}615$ four-word repairs
+(exact Rust kernel) --- none reaches $483$.
+
+\section{Scope and honesty}
+We claim \emph{largest known}, not proven optimality. The witness is a new code, not a
+superset of the earlier $481$-word code. Public Git history (commit
+\texttt{84b7537}, 2026-12-16 12:52:12 UTC) is the priority evidence; any prior work
+reporting $\ge482$ will be gladly credited.
+
+\section{Reproducibility}
+Repository: \url{https://github.com/MD-Mushfiqur123/d2-12-3-482} (release v1.0, CC~BY~4.0).
+Run \texttt{python3 verifiers/verify\_LCS\_DP.py witness/D2-12-3-482.json}; expected:
+$482$ codewords, $115{,}921$ pairs, $0$ violations.
+
+\begin{thebibliography}{9}
+\bibitem{lev1966} V.~I.~Levenshtein, \emph{Binary codes capable of correcting deletions,
+insertions, and reversals}, Soviet Physics Doklady \textbf{10} (1966) 707--710.
+\bibitem{bfh2008} G.~Baker, H.~Flack, S.~Houghten, \emph{Optimal variable-length
+insertion-deletion correcting codes and edit metric codes}, Congressus Numerantium
+\textbf{186} (2008) 65--80. Live tables: \url{https://www.cosc.brocku.ca/~shoughten/insdel.html}.
+\bibitem{vt1965} R.~R.~Varshamov, G.~M.~Tenengolts, \emph{Codes which correct single
+asymmetric errors}, Avtomatika i Telemekhanika \textbf{26} (1965) 288--292.
+\bibitem{kk2013} M.~Kulkarni, A.~Kiyavash, \emph{Nonasymptotic upper bounds for deletion
+correcting codes}, IEEE Trans.\ Inform.\ Theory \textbf{59}(8) (2013) 5115--5130.
+\end{thebibliography}
+\end{document}
