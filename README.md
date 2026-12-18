@@ -4,6 +4,19 @@
 First disclosed: 2026-12-16 12:52:12 UTC ([commit `84b7537`](https://github.com/MD-Mushfiqur123/discoveries-lab/commit/84b7537), `discoveries-lab`)
 **DOI (this record):** [10.5281/zenodo.25318997](https://doi.org/10.5281/zenodo.25318997)
 
+## Achievement at a glance
+
+| | |
+|---|---|
+| Discovery | D2(12,3) = **482** binary insertion-deletion codewords, min Levenshtein distance ≥ 3 |
+| Previous best (published) | 360 (Baker–Flack–Houghten, 2008) → **+122 codewords (+33.9%)** |
+| My own progression | 480 → 481 → **482** (all three witnesses included here) |
+| Verification | 3 independent methods, **115,921 pairs, 0 violations**; 35M+ stability probes, none reached 483 |
+| Priority timestamp | 2026-12-16 12:52:12 UTC (public commit `84b7537`) |
+| DOI | [10.5281/zenodo.25318997](https://doi.org/10.5281/zenodo.25318997) |
+| Discoverer | **Md Mushfiqur Rahim**, HSC 2028, Bogura, Bangladesh (my first published discovery) |
+| Status | Best-known (not proven optimal); upper bound open |
+
 ## Result
 
 A variable-length binary code with **482 codewords** (word lengths 0–12) and minimum
