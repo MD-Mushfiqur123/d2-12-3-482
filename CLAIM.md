@@ -2,7 +2,7 @@
 
 **Claimed by:** Md Mushfiqur Rahim (GitHub: [MD-Mushfiqur123](https://github.com/MD-Mushfiqur123), ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)), age 16, HSC batch 2028, Bogura, Bangladesh
 
-**DOI (Zenodo record):** [10.5281/zenodo.25318997](https://doi.org/10.5281/zenodo.25318997)
+**DOI (Zenodo record):** [10.5281/zenodo.25410859](https://doi.org/10.5281/zenodo.25410859) (supersedes Zenodo record 25318997)
 
 ## The claim
 
